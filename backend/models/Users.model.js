@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema(
   {
@@ -22,7 +23,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Password is required'],
       minlength: [6, 'Password must be at least 6 characters'],
-      select: false, // Prevents password hash from being returned in queries by default
+      select: false,
     },
     avatar: {
       type: String,
@@ -47,8 +48,17 @@ const userSchema = new mongoose.Schema(
     ],
   },
   {
-    timestamps: true, // Automatically creates createdAt and updatedAt fields
+    timestamps: true,
   }
 );
 
-module.exports = mongoose.model('User', userSchema);
+// Automatically hash password before saving to MongoDB
+userSchema.pre('save', async function () {
+  if (!this.isModified('password')) return;
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
+});
+
+// Helper method to verify password during login
+userSchema.methods.comparePassword = async function (candidatePassword) {
+  return bcrypt}
