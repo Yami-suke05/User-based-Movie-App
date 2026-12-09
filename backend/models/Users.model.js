@@ -32,7 +32,7 @@ const userSchema = new mongoose.Schema(
     bio: {
       type: String,
       maxlength: [160, 'Bio cannot exceed 160 characters'],
-      default: '',
+      
     },
     followers: [
       {
