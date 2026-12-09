@@ -76,3 +76,26 @@ export const deleteMovie = async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 };
+  export const getPublicMovies = async (req, res) => {
+    try {
+      const { search, genre } = req.query;
+      const filter = { isPublic: true };
+
+      if (search) {
+        filter.title = { $regex: search, $options: 'i' };
+      }
+
+      if (genre) {
+        filter.genre = genre;
+      }
+
+      const movies = await Movie.find(filter)
+        .populate('user', 'username avatar')
+        .sort({ createdAt: -1 })
+        .limit(50);
+
+      res.status(200).json(movies);
+    } catch (error) {
+      res.status(500).json({ message: error.message });
+    }
+  };
