@@ -1,0 +1,4 @@
+node_modules/
+.env
+docs/.obsidian/workspace.json
+docs/.obsidian/workspace-mobile.json
