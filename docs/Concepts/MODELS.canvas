@@ -14,8 +14,6 @@
 		{"id":"aa081656fec2c084","type":"text","text":"1. Do **other things point at it**? (Likes point at Lists)","x":280,"y":-24,"width":250,"height":60},
 		{"id":"db84c4755e8ec89e","type":"text","text":"1. Can it **grow without limit**?","x":-40,"y":-24,"width":250,"height":60},
 		{"id":"5c3378319bae61f6","type":"text","text":"![[Pasted image 20261213210304.png]]","x":1325,"y":320,"width":380,"height":167},
-		{"id":"f19c7afaf8c946c3","type":"file","file":"Pasted image 20261213214502.png","x":-60,"y":533,"width":590,"height":170},
-		{"id":"8f545d2767166b69","type":"file","file":"Pasted image 20261213215300.png","x":-30,"y":780,"width":530,"height":169},
 		{"id":"4b23ba442a900579","type":"text","text":"Type of keys","x":941,"y":696,"width":152,"height":60},
 		{"id":"d6772ea546016496","type":"file","file":"Pasted image 20261213221543.png","x":817,"y":832,"width":400,"height":117},
 		{"id":"7e77be6009e54181","type":"text","text":"User ──< Rating >── Movie","x":1179,"y":20,"width":250,"height":60},
@@ -23,10 +21,12 @@
 		{"id":"aece400da7a9dea9","type":"text","text":"1. Is it **queried on its own**? (feed, search, ranking)","x":-364,"y":-24,"width":250,"height":60},
 		{"id":"818498b3f7a530e8","type":"text","text":"**Real-life example:** a restaurant order slip. Customers order many dishes, and dishes are ordered by many customers. The slip connects one customer to one dish, and it carries its own details (quantity, date, special request). That slip is the junction","x":1358,"y":-180,"width":380,"height":176},
 		{"id":"fe325c69501afe8b","type":"text","text":"Example","x":-189,"y":313,"width":129,"height":50},
-		{"id":"6889d5d04d51df6f","type":"file","file":"Pasted image 20261213214516.png","x":-858,"y":536,"width":673,"height":167},
-		{"id":"7bfdd7c49a0d843b","type":"file","file":"Pasted image 20261213215245.png","x":-721,"y":780,"width":400,"height":169},
 		{"id":"2a739ef5dc81320c","type":"text","text":"1. Does it have its **own data and identity**? (A Movie has a title, poster, id.)","x":-680,"y":-24,"width":250,"height":60},
-		{"id":"d799787a8ba2bb92","type":"file","file":"Pasted image 20261213214623.png","x":-1568,"y":499,"width":674,"height":204}
+		{"id":"d799787a8ba2bb92","type":"file","file":"Pasted image 20261213214623.png","x":-1568,"y":499,"width":674,"height":204},
+		{"id":"f19c7afaf8c946c3","type":"file","file":"Pasted image 20261213214502.png","x":-60,"y":533,"width":590,"height":170},
+		{"id":"8f545d2767166b69","type":"file","file":"Pasted image 20261213215300.png","x":-30,"y":780,"width":530,"height":169},
+		{"id":"6889d5d04d51df6f","type":"file","file":"Pasted image 20261213214516.png","x":-858,"y":536,"width":673,"height":167},
+		{"id":"7bfdd7c49a0d843b","type":"file","file":"Pasted image 20261213215245.png","x":-721,"y":780,"width":400,"height":169}
 	],
 	"edges":[
 		{"id":"3c8ad80119a52231","fromNode":"8a4b155d48453557","fromSide":"bottom","toNode":"7c88aab7ceb77064","toSide":"top"},
