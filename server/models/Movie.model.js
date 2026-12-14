@@ -1,4 +1,5 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
+
 
 const movieSchema = new mongoose.Schema(
   {
@@ -35,4 +36,5 @@ const movieSchema = new mongoose.Schema(
 // Fast title lookups for search later
 movieSchema.index({ title: 1 });
 
-module.exports = mongoose.model('Movie', movieSchema);
+const Movie = mongoose.model('Movie', movieSchema );
+export default Movie;
