@@ -29,6 +29,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+
 // Hash the password before saving (only if it was changed)
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
@@ -39,6 +40,14 @@ userSchema.pre('save', async function () {
 userSchema.methods.comparePassword = function (plainPassword) {
   return bcrypt.compare(plainPassword, this.password);
 };
+
+//deletes password from json document when we use return res //
+userSchema.set('toJSON', {
+  transform: (doc, ret) => {
+    delete ret.password;
+    return ret;
+  },
+});
 
 const User = mongoose.model('User', userSchema);
 export default User;
