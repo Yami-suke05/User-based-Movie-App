@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import User from '../models/User.model';
-import { ApiError } from '../utils/ApiError';
+import User from '../models/User.model.js';
+import { ApiError } from '../utils/ApiError.js';
 
 const generateToken = (userId) => 
     jwt.sign({id:userId}, process.env.JWT_SECRET, {expiresIn: process.env.JWT_EXPIRES_IN});
