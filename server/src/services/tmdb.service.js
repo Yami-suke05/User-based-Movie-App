@@ -1,5 +1,5 @@
 import axios from 'axios';
-import ApiError from '../utils/ApiError.js';
+import {ApiError} from '../utils/ApiError.js';
 
 const TMDB_BASE = 'https://api.themoviedb.org/3';
 
