@@ -1,6 +1,6 @@
 import Movie from '../models/Movie.model.js';
 import Review from '../models/Review.model.js';
-import ApiError from '../utils/ApiError.js';
+import {ApiError} from '../utils/ApiError.js';
 import { getTmdbDetails } from './tmdb.service.js';
 
 const findOrCreateMovie = async (tmdbId, type) => {
@@ -43,4 +43,12 @@ export const addReview = async (userId, data) => {
   });
 
   return review.populate('movie');
+};
+
+export const getMyReviews = async (userId) => {
+  const reviews = await Review.find({ user: userId })
+    .populate('movie')
+    .sort({ createdAt: -1 });
+
+  return reviews;
 };
