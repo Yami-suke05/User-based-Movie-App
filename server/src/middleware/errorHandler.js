@@ -15,7 +15,11 @@ const errorHandler = (err, req, res, next) => {
     message = 'Token expired, please log in again';
   }
 
-  res.status(statusCode).json({ success: false, message });
+  res.status(statusCode).json({
+    success: false,
+    message,
+    data: err.data || null,
+  });
 };
 
 export default errorHandler;
