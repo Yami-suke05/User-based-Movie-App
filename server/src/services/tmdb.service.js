@@ -23,3 +23,28 @@ export const searchTmdb = async (query) => {
     throw new ApiError(502, 'Could not reach TMDB');
   }
 };
+
+export const getTmdbDetails = async (tmdbId, type) => {
+  const path = type === 'series' ? 'tv' : 'movie';
+
+  try {
+    const { data } = await axios.get(`${TMDB_BASE}/${path}/${tmdbId}`, {
+      params: { api_key: process.env.TMDB_API_KEY },
+    });
+
+    return {
+      tmdbId: data.id,
+      type,
+      title: data.title || data.name,
+      posterPath: data.poster_path,
+      genres: data.genres.map((g) => g.name),
+      releaseYear:
+        Number((data.release_date || data.first_air_date || '').slice(0, 4)) || null,
+    };
+  } catch (err) {
+    if (err.response?.status === 404) {
+      throw new ApiError(404, 'Movie not found on TMDB');
+    }
+    throw new ApiError(502, 'Could not fetch details from TMDB');
+  }
+};

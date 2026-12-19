@@ -6,4 +6,5 @@ const router = Router();
 
 router.get('/search', protect, searchMovies);
 
+
 export default router;
