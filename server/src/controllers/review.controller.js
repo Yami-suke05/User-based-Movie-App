@@ -10,7 +10,7 @@ export const createReview = asyncHandler(async (req, res) => {
 });
 
 export const listMyReviews = asyncHandler(async (req, res) => {
-  const reviews = await getMyReviews(req.user._id);
+  const reviews = await getMyReviews(req.user._id, req.query);
 
   return res
     .status(200)

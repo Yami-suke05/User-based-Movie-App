@@ -45,10 +45,20 @@ export const addReview = async (userId, data) => {
   return review.populate('movie');
 };
 
-export const getMyReviews = async (userId) => {
-  const reviews = await Review.find({ user: userId })
-    .populate('movie')
-    .sort({ createdAt: -1 });
+export const getMyReviews = async (userId, options = {}) => {
+  const { sort = 'recent', tag, rewatchable } = options;
 
-  return reviews;
+  const filter = { user: userId };
+  if (tag) filter.tags = tag.trim().toLowerCase();
+  if (rewatchable === 'true') filter.isRewatchable = true;
+
+  const sortOptions = {
+    recent: { lastWatchedAt: -1 },
+    oldest: { lastWatchedAt: 1 },
+    rating: { rating: -1 },
+  };
+
+  return Review.find(filter)
+    .populate('movie')
+    .sort(sortOptions[sort] || sortOptions.recent);
 };
