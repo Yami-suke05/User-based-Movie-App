@@ -62,3 +62,21 @@ export const getMyReviews = async (userId, options = {}) => {
     .populate('movie')
     .sort(sortOptions[sort] || sortOptions.recent);
 };
+
+const EDITABLE_FIELDS = ['rating', 'note', 'whyRecommend', 'tags', 'isRewatchable', 'lastWatchedAt'];
+
+export const editReview = async (reviewId, userId, data) => {
+  const review = await Review.findOne({ _id: reviewId, user: userId });
+  if (!review) {
+    throw new ApiError(404, 'Review not found');
+  }
+
+  for (const field of EDITABLE_FIELDS) {
+    if (data[field] !== undefined) {
+      review[field] = data[field];
+    }
+  }
+
+  await review.save();
+  return review.populate('movie');
+};

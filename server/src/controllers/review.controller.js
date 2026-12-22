@@ -1,4 +1,4 @@
-import { addReview, getMyReviews } from '../services/review.service.js';
+import { addReview, getMyReviews, editReview} from '../services/review.service.js';
 import {asyncHandler} from '../utils/asyncHandler.js';
 import {ApiResponse} from '../utils/ApiResponse.js';
 
@@ -15,4 +15,12 @@ export const listMyReviews = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(new ApiResponse(200, reviews, 'Reviews fetched successfully'));
+});
+
+export const updateReview = asyncHandler(async (req, res) => {
+  const review = await editReview(req.params.id, req.user._id, req.body);
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, review, 'Review updated successfully'));
 });

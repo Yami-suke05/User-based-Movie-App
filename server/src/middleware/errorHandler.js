@@ -20,6 +20,14 @@ const errorHandler = (err, req, res, next) => {
     message,
     data: err.data || null,
   });
+  if (err.name === 'CastError') {
+  statusCode = 400;
+  message = 'Invalid id';
+  }
+  if (err.name === 'ValidationError') {
+    statusCode = 400;
+    message = Object.values(err.errors).map((e) => e.message).join(', ');
+  }
 };
 
 export default errorHandler;
