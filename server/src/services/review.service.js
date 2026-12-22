@@ -46,17 +46,32 @@ export const addReview = async (userId, data) => {
 };
 
 export const getMyReviews = async (userId, options = {}) => {
-  const { sort = 'recent', tag, rewatchable } = options;
+  const { sort = 'recent', tag, rewatchable, status, genre, type } = options;   // NEW: status, genre, type
 
   const filter = { user: userId };
   if (tag) filter.tags = tag.trim().toLowerCase();
   if (rewatchable === 'true') filter.isRewatchable = true;
+
+  // NEW: pending / rated
+  if (status === 'pending') filter.rating = null;
+  if (status === 'rated') filter.rating = { $ne: null };
+
+  // NEW: genre and type live in Movie, so ask Movie first
+  if (genre || type) {
+    const movieFilter = {};
+    if (genre) movieFilter.genres = genre;
+    if (type && ['movie', 'series'].includes(type)) movieFilter.type = type;
+
+    const movieIds = await Movie.distinct('_id', movieFilter);
+    filter.movie = { $in: movieIds };
+  }
 
   const sortOptions = {
     recent: { lastWatchedAt: -1 },
     oldest: { lastWatchedAt: 1 },
     rating: { rating: -1 },
   };
+
 
   return Review.find(filter)
     .populate('movie')
