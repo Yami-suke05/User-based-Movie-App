@@ -1,11 +1,16 @@
-import './App.css'
+import { Routes, Route } from 'react-router-dom';
+import Login from './pages/Login.jsx';
+import Register from './pages/Register.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import Search from './pages/Search.jsx';
 
-function App() {
+export default function App() {
   return (
-    <>
-     <h1 className="text-3xl font-bold text-blue-600">Hello</h1>
-    </>
-  )
+    <Routes>
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/search" element={<Search />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+    </Routes>
+  );
 }
-
-export default App
