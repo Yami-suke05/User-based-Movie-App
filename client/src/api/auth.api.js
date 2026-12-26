@@ -6,4 +6,6 @@ export const loginRequest = (email, password) =>
 export const registerRequest = (username, email, password) =>
   api.post('/auth/register', { username, email, password });
 
-export const getMeRequest = () => api.get('/auth/me');
+export const getMeRequest = () => 
+  api.get('/auth/getMe');
+
