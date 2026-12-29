@@ -11,11 +11,16 @@ export default function Dashboard() {
   }, []);
 
     return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
+    <div className="flex flex-wrap gap-4 mt-4">
       {reviews.map((review) => (
-        <p key={review._id}>{review.movie.title}</p>
+        <div key={review._id} className="w-40">
+          <img src=
+          {`https://image.tmdb.org/t/p/w300${review.movie.posterPath}`} 
+          alt={review.movie.title} />
+          <p className="font-semibold">{review.movie.title}</p>
+          <p>{review.rating}</p>
+        </div>
       ))}
     </div>
   );
-}see
+}
