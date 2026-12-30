@@ -18,7 +18,7 @@ const findOrCreateMovie = async (tmdbId, type) => {
 };
 
 export const addReview = async (userId, data) => {
-  const { tmdbId, type, rating, note, whyRecommend, tags, isRewatchable, lastWatchedAt } = data;
+  const { tmdbId, type, rating, note, tags, isRewatchable, lastWatchedAt } = data;
 
   if (!tmdbId || !['movie', 'series'].includes(type)) {
     throw new ApiError(400, 'tmdbId and a valid type are required');
@@ -36,7 +36,6 @@ export const addReview = async (userId, data) => {
     movie: movie._id,
     rating,
     note,
-    whyRecommend,
     tags,
     isRewatchable,
     lastWatchedAt,
@@ -78,7 +77,7 @@ export const getMyReviews = async (userId, options = {}) => {
     .sort(sortOptions[sort] || sortOptions.recent);
 };
 
-const EDITABLE_FIELDS = ['rating', 'note', 'whyRecommend', 'tags', 'isRewatchable', 'lastWatchedAt'];
+const EDITABLE_FIELDS = ['rating', 'note', 'tags', 'isRewatchable', 'lastWatchedAt'];
 
 export const editReview = async (reviewId, userId, data) => {
   const review = await Review.findOne({ _id: reviewId, user: userId });
