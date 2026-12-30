@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { TAGS } from '../../../client/src/utils/tags.js';
 
 const reviewSchema = new mongoose.Schema(
   {
@@ -23,15 +24,9 @@ const reviewSchema = new mongoose.Schema(
       trim: true,
       default: '',
     },
-    whyRecommend: {
-      type: String,
-      maxlength: [1000, "Cannot exceed 1000 characters"],
-      trim : true,
-      default : '',
-    },
     tags:{
-      type : [String],
-      default: [], 
+      type: [{ type: String, enum: TAGS }],
+      default: [] 
     },
     isRewatchable:{
       type : Boolean,
