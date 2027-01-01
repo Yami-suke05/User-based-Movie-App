@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { searchMoviesRequest } from '../api/movie.api.js';
 import { addReviewRequest } from '../api/review.api.js';
 import ReviewForm from '../components/ReviewForm.jsx';
+
 
 export default function Search() {
   const [query, setQuery] = useState('');
