@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { addReviewRequest } from '../api/review.api.js';
 import { TAGS } from '../utils/tags.js';
 
