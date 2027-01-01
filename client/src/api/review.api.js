@@ -6,3 +6,6 @@ export const getReviewsRequest = () =>
 export const addReviewRequest = (data) => {
     api.post('/reviews');
 }
+
+export const deleteReviewRequest = (id) => 
+    api.delete(`/reviews/${id}`);
