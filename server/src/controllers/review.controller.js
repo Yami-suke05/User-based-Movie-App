@@ -1,4 +1,4 @@
-import { addReview, getMyReviews, editReview, removeReview} from '../services/review.service.js';
+import { addReview, getMyReviews, editReview, removeReview, rewatchedReview} from '../services/review.service.js';
 import {asyncHandler} from '../utils/asyncHandler.js';
 import {ApiResponse} from '../utils/ApiResponse.js';
 
@@ -30,4 +30,11 @@ export const deleteReview = asyncHandler(async (req, res) => {
   return res
     .status(200)
     .json(new ApiResponse(200, null, 'Review deleted'))
+})
+
+export const rewatchReview = asyncHandler(async (req, res) => {
+    const review = await rewatchedReview(req.params.id, req.user._id);
+  return res
+    .status(200)
+    .json(new ApiResponse(200, review, 'Marked as rewatched'))
 })

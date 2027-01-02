@@ -1,4 +1,4 @@
-import { getReviewsRequest, deleteReviewRequest } from "../api/review.api";
+import { getReviewsRequest, deleteReviewRequest, rewatchReviewRequest } from "../api/review.api";
 import { useState, useEffect } from "react";
 
 
@@ -22,10 +22,15 @@ export default function Dashboard() {
   };
 
   const handleRewatch = async(id) => {
+    if (!window.confirm('Did you watch this again?')) return;
     try{
-      await Reviewrewatch(id);
-      
-    }
+      const res = await rewatchReviewRequest(id);
+      const updated = res.data.data;
+      setReviews(reviews.map((r) => (r._id === id ? updated : r))); 
+    } catch (err) {
+    console.log(err, err.response?.status);
+    alert(err.response?.data?.message || 'Could not update');
+  }  
   }
     return (
     <div className="flex flex-wrap gap-4 mt-4">
@@ -36,12 +41,18 @@ export default function Dashboard() {
           alt={review.movie.title} />
           <p className="font-semibold">{review.movie.title}</p>
           <p>{review.rating}</p>
+          <p>Watched {review.watchCount}x</p>
           <button
             onClick={() => {handleDelete(review._id)}}
             className="border px-3 py-1 rounded text-red-600"
           >
             Delete
-          </button>          
+          </button>  
+          <button
+            onClick={() => {handleRewatch(review._id)}}
+          >
+              Rewatch +
+          </button>     
         </div>
       ))}
     </div>

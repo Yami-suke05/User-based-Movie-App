@@ -100,4 +100,13 @@ export const removeReview = async(reviewId, userId) => {
   if(!review) throw new ApiError(404, 'Review not found');
 }
 
-export const rewatchReview = async()
+export const rewatchedReview = async(reviewId, userId) => {
+  const review = await Review.findOneAndUpdate(
+    {_id : reviewId},
+    {$inc : {watchCount : 1}, $set: {lastWatchedAt : new Date()}},
+    {new : true}
+  ).populate('movie');
+
+    if (!review) throw new ApiError(404, 'Review not found');
+  return review;
+}
