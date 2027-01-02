@@ -94,3 +94,10 @@ export const editReview = async (reviewId, userId, data) => {
   await review.save();
   return review.populate('movie');
 };
+
+export const removeReview = async(reviewId, userId) => {
+  const review = await Review.findOneAndDelete({_id: reviewId, user: userId} );
+  if(!review) throw new ApiError(404, 'Review not found');
+}
+
+export const rewatchReview = async()
